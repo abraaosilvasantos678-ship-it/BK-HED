@@ -1,0 +1,48 @@
+local TweenService = game:GetService("TweenService")
+
+local painel = script.Parent
+local abas = painel:WaitForChild("Abas")
+local conteudo = painel:WaitForChild("Conteudo")
+
+-- Botões
+local btnCorrida = abas:WaitForChild("BtnCorrida")
+local btnConfig = abas:WaitForChild("BtnConfig")
+local btnInfo = abas:WaitForChild("BtnInfo")
+
+-- Páginas
+local paginaCorrida = conteudo:WaitForChild("PaginaCorrida")
+local paginaConfig = conteudo:WaitForChild("PaginaConfig")
+local paginaInfo = conteudo:WaitForChild("PaginaInfo")
+
+local paginas = {
+    Corrida = paginaCorrida,
+    Config = paginaConfig,
+    Info = paginaInfo
+}
+
+-- =====================
+-- FUNÇÃO DE TROCA
+-- =====================
+local function mostrarPagina(nome)
+    for key, pagina in pairs(paginas) do
+        pagina.Visible = (key == nome)
+    end
+end
+
+-- =====================
+-- BOTÕES
+-- =====================
+btnCorrida.MouseButton1Click:Connect(function()
+    mostrarPagina("Corrida")
+end)
+
+btnConfig.MouseButton1Click:Connect(function()
+    mostrarPagina("Config")
+end)
+
+btnInfo.MouseButton1Click:Connect(function()
+    mostrarPagina("Info")
+end)
+
+-- Página inicial
+mostrarPagina("Corrida")
